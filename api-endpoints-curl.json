@@ -1,0 +1,180 @@
+{
+  "title": "To-Do App API Endpoints - cURL Commands",
+  "description": "All API endpoints with cURL commands for testing in Postman or terminal",
+  "baseUrl": "http://localhost:3000",
+  "endpoints": [
+    {
+      "name": "Get All Tasks",
+      "method": "GET",
+      "endpoint": "/api/tasks",
+      "description": "Fetch all tasks from the database",
+      "curl": "curl -X GET http://localhost:3000/api/tasks",
+      "curlWithHeaders": "curl -X GET http://localhost:3000/api/tasks -H \"Content-Type: application/json\"",
+      "expectedResponse": {
+        "success": true,
+        "data": [
+          {
+            "id": "string",
+            "name": "string",
+            "dueDate": "string (optional)",
+            "completed": "boolean",
+            "category": "string (optional)",
+            "priority": "low | medium | high",
+            "createdAt": "ISO date string",
+            "updatedAt": "ISO date string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create Task",
+      "method": "POST",
+      "endpoint": "/api/tasks",
+      "description": "Create a new task",
+      "curl": "curl -X POST http://localhost:3000/api/tasks -H \"Content-Type: application/json\" -d '{\"name\":\"Complete project documentation\",\"dueDate\":\"2024-12-31\",\"category\":\"Work\",\"priority\":\"high\"}'",
+      "requestBody": {
+        "name": "string (required)",
+        "dueDate": "string (optional, format: YYYY-MM-DD)",
+        "category": "string (optional)",
+        "priority": "low | medium | high (optional, default: medium)"
+      },
+      "exampleBody": {
+        "name": "Complete project documentation",
+        "dueDate": "2024-12-31",
+        "category": "Work",
+        "priority": "high"
+      },
+      "expectedResponse": {
+        "success": true,
+        "data": {
+          "id": "generated-id",
+          "name": "Complete project documentation",
+          "dueDate": "2024-12-31",
+          "completed": false,
+          "category": "Work",
+          "priority": "high",
+          "createdAt": "ISO date string",
+          "updatedAt": "ISO date string"
+        }
+      }
+    },
+    {
+      "name": "Get Task by ID",
+      "method": "GET",
+      "endpoint": "/api/tasks/:id",
+      "description": "Fetch a single task by its ID",
+      "curl": "curl -X GET http://localhost:3000/api/tasks/TASK_ID_HERE",
+      "curlWithHeaders": "curl -X GET http://localhost:3000/api/tasks/TASK_ID_HERE -H \"Content-Type: application/json\"",
+      "note": "Replace TASK_ID_HERE with an actual task ID",
+      "expectedResponse": {
+        "success": true,
+        "data": {
+          "id": "string",
+          "name": "string",
+          "dueDate": "string (optional)",
+          "completed": "boolean",
+          "category": "string (optional)",
+          "priority": "low | medium | high",
+          "createdAt": "ISO date string",
+          "updatedAt": "ISO date string"
+        }
+      },
+      "errorResponse": {
+        "success": false,
+        "error": "Task not found"
+      }
+    },
+    {
+      "name": "Update Task",
+      "method": "PUT",
+      "endpoint": "/api/tasks/:id",
+      "description": "Update an existing task",
+      "curl": "curl -X PUT http://localhost:3000/api/tasks/TASK_ID_HERE -H \"Content-Type: application/json\" -d '{\"name\":\"Updated task name\",\"dueDate\":\"2024-12-25\",\"category\":\"Personal\",\"priority\":\"medium\",\"completed\":false}'",
+      "note": "Replace TASK_ID_HERE with an actual task ID",
+      "requestBody": {
+        "name": "string (optional)",
+        "dueDate": "string (optional, format: YYYY-MM-DD)",
+        "category": "string (optional)",
+        "priority": "low | medium | high (optional)",
+        "completed": "boolean (optional)"
+      },
+      "exampleBody": {
+        "name": "Updated task name",
+        "dueDate": "2024-12-25",
+        "category": "Personal",
+        "priority": "medium",
+        "completed": false
+      },
+      "expectedResponse": {
+        "success": true,
+        "data": {
+          "id": "string",
+          "name": "Updated task name",
+          "dueDate": "2024-12-25",
+          "completed": false,
+          "category": "Personal",
+          "priority": "medium",
+          "createdAt": "ISO date string",
+          "updatedAt": "ISO date string"
+        }
+      }
+    },
+    {
+      "name": "Delete Task",
+      "method": "DELETE",
+      "endpoint": "/api/tasks/:id",
+      "description": "Delete a task by its ID",
+      "curl": "curl -X DELETE http://localhost:3000/api/tasks/TASK_ID_HERE",
+      "curlWithHeaders": "curl -X DELETE http://localhost:3000/api/tasks/TASK_ID_HERE -H \"Content-Type: application/json\"",
+      "note": "Replace TASK_ID_HERE with an actual task ID",
+      "expectedResponse": {
+        "success": true,
+        "message": "Task deleted successfully"
+      },
+      "errorResponse": {
+        "success": false,
+        "error": "Task not found"
+      }
+    },
+    {
+      "name": "Toggle Task Completion",
+      "method": "PUT",
+      "endpoint": "/api/tasks/:id",
+      "description": "Toggle the completion status of a task",
+      "curl": "curl -X PUT http://localhost:3000/api/tasks/TASK_ID_HERE -H \"Content-Type: application/json\" -d '{\"completed\":true}'",
+      "note": "Replace TASK_ID_HERE with an actual task ID. Set completed to true or false.",
+      "requestBody": {
+        "completed": "boolean (required)"
+      },
+      "exampleBody": {
+        "completed": true
+      },
+      "expectedResponse": {
+        "success": true,
+        "data": {
+          "id": "string",
+          "name": "string",
+          "dueDate": "string (optional)",
+          "completed": true,
+          "category": "string (optional)",
+          "priority": "low | medium | high",
+          "createdAt": "ISO date string",
+          "updatedAt": "ISO date string"
+        }
+      }
+    }
+  ],
+  "usage": {
+    "postman": "Import the postman-collection.json file into Postman",
+    "curl": "Copy the curl commands from the 'curl' field and replace TASK_ID_HERE with actual task IDs",
+    "baseUrl": "Make sure your Next.js server is running on http://localhost:3000 (or update the baseUrl)"
+  },
+  "notes": [
+    "All endpoints return JSON responses",
+    "The baseUrl can be changed to match your server URL",
+    "For POST and PUT requests, Content-Type: application/json header is required",
+    "Task IDs are auto-generated when creating tasks",
+    "All dates should be in ISO format (YYYY-MM-DD) or ISO 8601 format"
+  ]
+}
+

@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "To-Do App API Collection",
+    "description": "Complete API endpoints for the To-Do Task List application. All endpoints use task names (not IDs) for identification.\n\n**API Endpoints:**\n- GET /api/tasks - Fetch all tasks\n- POST /api/tasks - Create a new task\n- PUT /api/tasks - Update a task by name\n- DELETE /api/tasks - Delete a task by name\n\n**Important Notes:**\n- Task identification is done by name (case-insensitive)\n- Due dates cannot be in the past (validated in POST and PUT)\n- Use 'newName' field in PUT request to rename a task\n- All dates should be in YYYY-MM-DD format",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "todo-app-api"
+  },
+  "item": [
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Get All Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Fetch all tasks from the database"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Complete project documentation\",\n  \"dueDate\": \"2024-12-31\",\n  \"category\": \"Work\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Create a new task.\n\n**Required Fields:**\n- name (string): Task name\n\n**Optional Fields:**\n- dueDate (string): Due date in YYYY-MM-DD format (cannot be in the past)\n- category (string): Task category\n- priority (string): 'low', 'medium', or 'high' (default: 'medium')\n\n**Validation:**\n- Task name is required\n- Due date cannot be in the past"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Complete project documentation\",\n  \"newName\": \"Updated task name\",\n  \"dueDate\": \"2024-12-25\",\n  \"category\": \"Personal\",\n  \"priority\": \"medium\",\n  \"completed\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Update an existing task by name.\n\n**Required Fields:**\n- name (string): Current task name (used to find the task)\n\n**Optional Fields:**\n- newName (string): New name for the task (to rename)\n- dueDate (string): Due date in YYYY-MM-DD format (cannot be in the past)\n- category (string): Task category\n- priority (string): 'low', 'medium', or 'high'\n- completed (boolean): Completion status\n\n**Note:** Task matching is case-insensitive. Use 'newName' field to rename a task."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task - Toggle Completion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Complete project documentation\",\n  \"completed\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Toggle the completion status of a task. Set completed to true or false."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task - Change Priority",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Complete project documentation\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Update only the priority of a task."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Complete project documentation\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Delete a task by its name.\n\n**Required Fields:**\n- name (string): Task name to delete\n\n**Note:** Task matching is case-insensitive."
+          },
+          "response": []
+        }
+      ],
+      "description": "All task-related endpoints. Tasks are identified by name (not ID)."
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string",
+      "description": "Base URL for the Next.js API server"
+    }
+  ]
+}
